@@ -1,0 +1,162 @@
+/* ---------- Budżet obywatelski (DODANE) ---------- */
+#budzet .body{padding-bottom:16px}
+.bo-sym{background:repeating-linear-gradient(135deg,#fff1c2 0 10px,#ffe7a0 10px 20px);color:#6b4d00;font-size:11px;font-weight:700;letter-spacing:.02em;line-height:15px;padding:6px 12px;border-radius:12px;margin-bottom:10px}
+.bo-head{background:#fff;border-radius:18px;padding:14px;box-shadow:0 1px 2px rgba(15,25,60,.06)}
+.bo-where{display:flex;gap:10px;align-items:flex-start}
+.bo-where>span{font-size:20px;line-height:24px}
+.bo-where small{display:block;font-size:12px;color:var(--ink2)}
+.bo-where b{display:block;font-size:17px;line-height:22px;letter-spacing:-.01em}
+.bo-where em{display:block;font-style:normal;font-size:12px;color:var(--ink3)}
+.bo-note{margin:10px 0 0;font-size:13px;line-height:18px;color:var(--ink2);background:var(--bg);padding:8px 10px;border-radius:10px}
+.bo-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.bo-facts span{background:var(--bg);border-radius:12px;padding:7px 9px}
+.bo-facts small{display:block;font-size:11px;color:var(--ink3)}
+.bo-facts b{font-size:15px;font-variant-numeric:tabular-nums}
+.bo-rule{margin:10px 0 0;font-size:13px;line-height:18px;color:var(--ink2)}
+.bo-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e6e8ee;border-radius:14px;padding:3px;margin:14px 0 6px}
+.bo-tabs button{font-size:13.5px;font-weight:600;padding:8px 6px;border-radius:11px;color:var(--ink2);line-height:17px}
+.bo-tabs button small{display:block;font-size:11.5px;font-weight:600;color:var(--ink3)}
+.bo-tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,25,60,.12)}
+.bo-tabs button.on small{color:var(--red)}
+.bo-pula{margin:4px 4px 8px;font-size:12px;color:var(--ink3)}
+.bo-list{display:flex;flex-direction:column;gap:10px}
+.bo-card{background:#fff;border-radius:18px;padding:13px 14px;box-shadow:0 1px 2px rgba(15,25,60,.06);border:2px solid transparent;transition:border-color .15s}
+.bo-card.on{border-color:var(--red)}
+.bo-top{display:flex;gap:11px;align-items:flex-start}
+.bo-ic{flex:none;width:38px;height:38px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:20px}
+.bo-tt b{display:block;font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.01em}
+.bo-tt small{display:block;font-size:12.5px;line-height:17px;color:var(--ink2);margin-top:1px}
+.bo-card p{margin:8px 0 10px;font-size:13.5px;line-height:19px;color:var(--ink2)}
+.bo-pick{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:8px 14px;border-radius:12px;background:var(--red-wash);color:var(--red)}
+.bo-pick.on{background:var(--red);color:#fff}
+.bo-pick[data-pelne]{opacity:.45}
+.bo-pick svg{width:17px;height:17px}
+.bo-foot{flex:none;padding:10px 14px 28px;background:var(--bg);display:flex;flex-direction:column;align-items:center;gap:6px}
+@media (max-width:520px){.bo-foot{padding-bottom:max(env(safe-area-inset-bottom),12px)}}
+.bo-btn{width:100%;font-size:16px;font-weight:600;padding:14px;border-radius:16px;background:var(--red);color:#fff}
+.bo-btn:disabled{opacity:.4}
+.bo-btn.ghost{background:rgba(0,0,0,.06);color:var(--ink)}
+.bo-link{font-size:13.5px;color:var(--ink2);text-decoration:underline;padding:4px}
+.bo-done{background:#fff;border-radius:18px;padding:14px;margin-top:12px;box-shadow:0 1px 2px rgba(15,25,60,.06)}
+.bo-ok{display:flex;gap:10px;align-items:center;background:var(--ok-wash);color:var(--ok);border-radius:12px;padding:10px 12px}
+.bo-ok svg{width:26px;height:26px;flex:none}
+.bo-ok b{display:block;font-size:15.5px}
+.bo-ok small{display:block;font-size:12px;color:var(--ink2)}
+.bo-done ul{margin:10px 0 12px;padding:0;list-style:none}
+.bo-done li{font-size:13.5px;line-height:19px;padding:6px 0;border-top:1px solid var(--hair)}
+.bo-done li small{color:var(--ink3);margin-left:4px}
+.bo-ov{position:absolute;inset:0;z-index:5;background:rgba(15,20,35,.28);display:flex;align-items:flex-end;opacity:0;transition:opacity .25s}
+.bo-ov.on{opacity:1}
+.bo-sheet{width:100%;background:var(--bg);border-radius:26px 26px 0 0;padding:8px 16px 30px;transform:translateY(30px);transition:transform .3s var(--ease);max-height:85%;overflow-y:auto}
+.bo-ov.on .bo-sheet{transform:none}
+.bo-sheet .grab{width:38px;height:5px;border-radius:3px;background:rgba(0,0,0,.14);margin:0 auto 10px}
+.bo-sheet h3{margin:0 0 8px;font-size:20px;letter-spacing:-.015em}
+.bo-sheet h4{margin:12px 0 4px;font-size:12px;font-weight:600;color:var(--ink2);text-transform:uppercase;letter-spacing:.03em}
+.bo-sheet ul{margin:0;padding:0;list-style:none;background:#fff;border-radius:14px}
+.bo-sheet li{font-size:14px;line-height:19px;padding:9px 12px}
+.bo-sheet li+li{border-top:1px solid var(--hair)}
+.bo-sheet li.pusto{color:var(--ink3)}
+.bo-row{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;margin-top:14px}
+/* prawdziwe projekty: źródło, wynik, link; głos próbny */
+.bo-facts2{grid-template-columns:1fr 1fr}
+.bo-facts2 b{font-size:13px;line-height:17px;display:block}
+.bo-src{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--red);text-decoration:none}
+.bo-src svg{width:14px;height:14px;flex:none}
+.bo-trial{margin-top:10px;background:#eef3ff;border-radius:14px;padding:10px 12px;font-size:13px;line-height:18px;color:#2a3d6b}
+.bo-card .bo-t{display:block;font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.01em}
+.bo-card .bo-m{display:block;font-size:12.5px;line-height:17px;color:var(--ink2);margin-top:3px}
+.bo-row2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}
+.bo-res{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:10px}
+.bo-res svg{width:14px;height:14px}
+.bo-res.ok{background:var(--ok-wash);color:var(--ok)}
+.bo-res.no{background:#eceef3;color:var(--ink2)}
+.bo-more{margin-left:auto;font-size:13px;font-weight:600;color:var(--red);text-decoration:none;white-space:nowrap}
+.bo-card .bo-pick{margin-top:10px}
+.bo-toast{position:absolute;left:16px;right:16px;bottom:110px;z-index:6;background:#17203a;color:#fff;padding:11px 14px;border-radius:12px;font-size:13.5px;line-height:18px;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
+.bo-toast.on{opacity:1;transform:none}
+.bo-filtr{display:flex;gap:6px;margin:0 2px 10px;flex-wrap:wrap}
+.bo-filtr button{font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;background:#fff;color:var(--ink2);box-shadow:inset 0 0 0 1px var(--hair)}
+.bo-filtr button small{font-size:11.5px;color:var(--ink3);margin-left:2px}
+.bo-filtr button.on{background:var(--ink);color:#fff;box-shadow:none}
+.bo-filtr button.on small{color:rgba(255,255,255,.7)}
+/* karta do głosowania */
+.bo-card .bo-row2 .bo-pick{margin-top:0}
+.bo-skip{display:block;margin:14px auto 0}
+.bo-stan{display:flex;gap:8px;width:100%}
+.bo-stan span{flex:1;text-align:center;font-size:12.5px;color:var(--ink2);background:#fff;border-radius:10px;padding:5px 6px;box-shadow:inset 0 0 0 1px var(--hair)}
+.bo-stan span.on{color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.bo-stan b{font-variant-numeric:tabular-nums}
+/* wyniki */
+.bo-h{margin:18px 2px 2px;font-size:19px;letter-spacing:-.015em}
+.bo-done.swiezy{animation:boPop .5s var(--ease) both}
+@keyframes boPop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.bo-done-tx{margin:10px 0 0;font-size:13px;line-height:18px;color:var(--ink2)}
+.bo-done li{display:flex;flex-direction:column}
+.bo-done li em{font-style:normal;font-size:12px;color:var(--ink3)}
+.bo-wtop{display:flex;gap:10px;align-items:flex-start}
+.bo-nr{flex:none;min-width:26px;height:26px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums}
+.bo-wyn.wyg .bo-nr{background:var(--ok-wash);color:var(--ok)}
+.bo-bar{height:8px;border-radius:4px;background:#eceef3;margin-top:10px;overflow:hidden}
+.bo-bar i{display:block;height:100%;border-radius:4px;background:#9aa3b5}
+.bo-wyn.wyg .bo-bar i{background:var(--ok)}
+.bo-wyn.moj .bo-bar i{background:var(--red)}
+.bo-liczby{display:flex;justify-content:space-between;align-items:baseline;margin-top:5px;font-size:13px;font-variant-numeric:tabular-nums}
+.bo-plus{font-style:normal;font-size:11.5px;font-weight:700;color:var(--red);background:var(--red-wash);border-radius:7px;padding:1px 6px;margin-left:4px}
+.bo-liczby span{font-size:12px;color:var(--ink3)}
+.bo-card.moj{border-color:var(--red)}
+.bo-moj{font-size:12px;font-weight:700;color:#fff;background:var(--red);padding:3px 9px;border-radius:10px}
+.bo-wyn .bo-row2{flex-wrap:wrap}
+/* zasady głosowania danego miasta, pule */
+.bo-zasady{margin-top:10px;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 1px 2px rgba(15,25,60,.06)}
+.bo-zh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.bo-zh span{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.bo-zh small{font-size:11.5px;color:var(--ink3);white-space:nowrap}
+.bo-zasady p{margin:6px 0 6px;font-size:13px;line-height:18px;color:var(--ink2)}
+.bo-zasady a{font-size:12px;font-weight:600;color:var(--red);text-decoration:none}
+.bo-tabs.n3{grid-template-columns:repeat(3,1fr)}
+.bo-tabs.n4{grid-template-columns:1fr 1fr}
+.bo-tabs.n3 button,.bo-tabs.n4 button{font-size:12.5px;line-height:16px;padding:7px 4px}
+.bo-pulah{margin:4px 2px 8px}
+.bo-pulah b{display:block;font-size:14.5px;line-height:19px}
+.bo-pulah p{margin:2px 0 0;font-size:12.5px;line-height:17px;color:var(--ink2)}
+.bo-kol{background:#fff;border-radius:14px;padding:10px 12px;margin:0 0 10px;box-shadow:inset 0 0 0 1px var(--hair)}
+.bo-kol>b{display:block;font-size:12px;color:var(--ink3);text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
+.bo-kol div{display:flex;gap:8px;align-items:baseline;font-size:13px;line-height:18px;padding:4px 0}
+.bo-kol div+div{border-top:1px solid var(--hair)}
+.bo-kol span{flex:none;min-width:42px;font-weight:700;color:var(--ink3);font-variant-numeric:tabular-nums}
+.bo-kol div.on span{color:var(--red)}
+.bo-kol em{font-style:normal;color:var(--ink3)}
+.bo-ctl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bo-rank{font-size:13px;font-weight:800;color:#fff;background:var(--red);border-radius:10px;padding:7px 10px}
+.bo-step{display:inline-flex;align-items:center;gap:2px;background:var(--red-wash);border-radius:12px;padding:3px}
+.bo-step button{width:34px;height:32px;border-radius:9px;font-size:20px;font-weight:600;color:var(--red);background:#fff}
+.bo-step button:disabled{opacity:.35}
+.bo-step b{min-width:74px;text-align:center;font-size:13.5px;color:var(--red);font-variant-numeric:tabular-nums}
+.bo-stan{flex-wrap:wrap}
+.bo-stan.n4 span{flex:1 1 40%}
+.bo-stan span.brak{box-shadow:inset 0 0 0 1.5px #e0a800;color:#7a5b00}
+.bo-sheet li{display:flex;justify-content:space-between;gap:10px}
+.bo-sheet li em{font-style:normal;font-weight:700;color:var(--red);white-space:nowrap}
+/* dzielnica głosowania */
+.bo-dz{background:#fff;border-radius:16px;padding:12px 14px;margin:10px 0 0;box-shadow:0 1px 2px rgba(15,25,60,.06)}
+.bo-dzh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bo-dzh b{font-size:14.5px}
+.bo-dztag{font-size:11.5px;font-weight:600;color:var(--ink2);background:var(--bg);border-radius:8px;padding:3px 8px}
+.bo-dz label{display:block;margin-top:8px}
+.bo-dz label small{display:block;font-size:11.5px;color:var(--ink3);margin-bottom:3px}
+.bo-dz select{width:100%;font:inherit;font-size:14.5px;font-weight:600;padding:9px 10px;border-radius:11px;border:1px solid var(--hair);background:var(--bg);color:var(--ink)}
+.bo-dz p{margin:8px 0 4px;font-size:12.5px;line-height:17px;color:var(--ink2)}
+.bo-dz p.bo-dzbrak{color:#7a5b00}
+.bo-dz a{font-size:12px;font-weight:600;color:var(--red);text-decoration:none}
+.bo-gdzie{margin:0 0 6px;font-size:13.5px;color:var(--ink2)}
+/* baner na ekranie głównym */
+.bo-ban{display:flex;align-items:center;gap:11px;width:100%;text-align:left;margin-bottom:8px;padding:11px 12px 11px 12px;border-radius:18px;
+ background:linear-gradient(120deg,#0b4fd6 0%,#2a7bf0 60%,#3fa0ff 100%);color:#fff;box-shadow:0 4px 14px rgba(20,80,220,.28);position:relative;overflow:hidden}
+.bo-ban::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.10);pointer-events:none}
+.bo-ban-ic{flex:none;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:20px}
+.bo-ban-tx{flex:1;min-width:0}
+.bo-ban-tx small{display:block;font-size:11.5px;line-height:15px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bo-ban-tx b{display:block;font-size:15.5px;line-height:20px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bo-ban-tx em{display:block;font-style:normal;font-size:12px;line-height:16px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bo-ban-go{flex:none;position:relative;z-index:1;background:#fff;color:#0b4fd6;font-size:13.5px;font-weight:700;padding:8px 13px;border-radius:12px}
+.bo-ban:active{filter:brightness(.95)}

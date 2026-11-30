@@ -1,0 +1,71 @@
+/* Panel pokazu po prawej stronie telefonu (tylko na szerokim ekranie) */
+body.z-panelem{gap:40px}
+.spanel{width:340px;max-height:844px;overflow-y:auto;background:#fff;border-radius:24px;padding:20px 18px 18px;
+  box-shadow:0 20px 50px -20px rgba(20,22,30,.35);font-family:var(--sans);scrollbar-width:thin;align-self:center}
+.spanel .sp-step{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--red);margin:0 2px 4px}
+.spanel h1{margin:0 2px 4px;font-size:20px;line-height:26px;font-weight:700;letter-spacing:-.015em}
+.spanel .sp-sub{margin:0 2px 14px;font-size:13.5px;line-height:19px;color:var(--ink2)}
+.spanel .sp-av{flex:none;width:52px;height:52px;border-radius:50%;background:#e9eef5 50% 28%/cover no-repeat;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(15,25,60,.08)}
+.spanel .sp-tx{flex:1;min-width:0}
+.spanel .sp-tx b{display:block;font-size:15.5px;line-height:20px;font-weight:600;letter-spacing:-.01em}
+.spanel .sp-tx small{display:block;font-size:13px;line-height:18px;color:var(--ink2)}
+.spanel .sp-tx em{display:block;font-style:normal;font-size:12px;line-height:17px;color:var(--ink3);margin-top:2px}
+
+/* krok 1: osoby */
+.sp-people{display:flex;flex-direction:column;gap:8px}
+.sp-people button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;border-radius:18px;background:var(--bg);transition:background .15s,box-shadow .15s}
+.sp-people button:hover{background:#e9ebf1}
+.sp-people button.on{box-shadow:inset 0 0 0 2px var(--red);background:var(--red-wash)}
+.sp-people button>svg{flex:none;width:18px;height:18px;color:var(--ink3)}
+
+/* krok 2: plansza zmian */
+.sp-who{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border-radius:18px;background:var(--bg);margin:4px 0 16px}
+.sp-who .sp-av{width:44px;height:44px}
+.spanel .sp-row{display:flex;align-items:center;justify-content:space-between}
+.sp-change{flex:none;font-size:13px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--red);padding:5px 10px;border-radius:10px;background:var(--red-wash)}
+.sp-change:hover{background:var(--red-wash)}
+.sp-sum{display:flex;gap:6px;margin:0 0 12px}
+.sp-sum span{font-size:12px;font-weight:600;padding:4px 9px;border-radius:20px}
+.sp-sum .ok,.sp-changes li.ok .sp-badge{background:var(--ok-wash);color:var(--ok)}
+.sp-sum .run,.sp-changes li.run .sp-badge{background:var(--warn-wash);color:var(--warn)}
+.sp-sum .plan,.sp-changes li.plan .sp-badge{background:#eceef3;color:var(--ink2)}
+.sp-changes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.sp-changes li{border-radius:16px;padding:12px 14px;border:1px solid var(--hair)}
+.sp-changes li.ok{border-left:4px solid var(--ok)}
+.sp-changes li.run{border-left:4px solid var(--warn)}
+.sp-changes li.plan{border-left:4px solid #c3c7d1;border-style:dashed solid dashed solid}
+.sp-ch-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sp-badge{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:20px}
+.sp-ch-h time{font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.sp-changes b{display:block;font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.01em}
+.sp-changes p{margin:4px 0 0;font-size:13px;line-height:19px;color:var(--ink2)}
+.sp-pts{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:18px;color:var(--ink)}
+.sp-pts li{margin:3px 0;border:0;padding:0;border-radius:0}
+.sp-cmp{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.sp-cmp div{font-size:12.5px;line-height:17px;color:var(--ink2);padding:8px 10px;border-radius:10px;background:var(--bg)}
+.sp-cmp div.now{background:var(--ok-wash);color:var(--ink)}
+.sp-cmp span{display:block;font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;margin-bottom:2px;color:var(--ink3)}
+.sp-cmp div.now span{color:var(--ok)}
+.sp-changes details{margin-top:8px;font-size:12.5px}
+.sp-changes summary{cursor:pointer;color:var(--red);font-weight:600}
+.sp-changes details ul{margin:6px 0 0;padding-left:16px;color:var(--ink2);line-height:17px}
+.sp-changes details li{border:0;padding:3px 0;border-radius:0}
+.sp-changes details li span{color:var(--ink3);word-break:break-all;font-size:11.5px}
+.spanel .sp-note{margin:14px 2px 0;font-size:12px;line-height:17px;color:var(--ink3)}
+
+/* na wąskim ekranie (telefon na cały ekran) panelu nie ma */
+@media (max-width:900px){.spanel{display:none}body.z-panelem{gap:0}}
+
+/* reset symulacji */
+.sp-reset{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:10px 12px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--hair);margin:-6px 0 18px;transition:box-shadow .15s,background .15s}
+.sp-people+.sp-reset{margin:14px 0 0}
+.sp-reset:hover{box-shadow:inset 0 0 0 1.5px var(--red);background:var(--red-wash)}
+.sp-reset>svg{flex:none;width:22px;height:22px;color:var(--red)}
+.sp-reset b{display:block;font-size:14px;line-height:19px;font-weight:600}
+.sp-reset small{display:block;font-size:12px;line-height:16px;color:var(--ink2)}
+
+/* sekcje opisu zmiany */
+.sp-h{margin:10px 0 0;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3)}
+.sp-h+.sp-pts{margin-top:4px}
+.sp-test{padding-left:20px}
+.sp-test li::marker{font-weight:700;color:var(--red)}

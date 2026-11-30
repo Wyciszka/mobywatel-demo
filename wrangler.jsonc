@@ -1,0 +1,30 @@
+// Wdrożenie na Cloudflare: Worker (cloudflare/worker.js) przekazuje ruch do kontenera z serwerem Pythona (Dockerfile).
+// Wymaga planu Workers Paid (Containers) i Dockera na komputerze, z którego uruchamiasz `npx wrangler deploy`.
+// Instrukcja: README.md, sekcja „Wdrożenie na Cloudflare”.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mobywatel-demo",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2025-11-01",
+  "observability": { "enabled": true },
+
+  "containers": [
+    {
+      "class_name": "MObywatel",
+      "image": "./Dockerfile",
+      // jedna instancja: serwer trzyma pamięć podręczną ostrzeżeń i adresów urzędów w pamięci
+      "max_instances": 1,
+      // basic: 1/4 vCPU, 1 GiB RAM; baza wiedzy gov.pl (~65 MB) mieści się z zapasem
+      "instance_type": "basic"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "APP", "class_name": "MObywatel" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["MObywatel"] }],
+
+  // Ustawienia jawne. Klucze i hasła ustaw jako sekrety: npx wrangler secret put NAZWA
+  "vars": {
+    "BIELIK_MODEL": "SpeakLeash/bielik-11b-v3.1-instruct:Q4_K_M"
+  }
+}
